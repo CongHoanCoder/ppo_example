@@ -15,7 +15,8 @@ weaves between lanes, and finishes 60-second episodes without crashing.
 ![Demo: trained PPO policy driving on highway-fast-v0](assets/demo.gif)
 
 *Deterministic evaluation of `ppo_highway.pt` (episode 0). The GIF plays at 600 ms per frame — 3× slower
-than the original 200 ms recording.*
+than the original 200 ms recording. The blurred light-green trail behind the green ego car shows its
+recent trajectory, including lane changes.*
 
 ---
 
