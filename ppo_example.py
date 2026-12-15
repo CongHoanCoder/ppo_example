@@ -506,8 +506,10 @@ def evaluate(cfg: Config, model, episodes: int = 3, record: bool = True):
         if record and frames:
             gif = out_path / f"ppo_highway_ep{ep}.gif"
             images = [Image.fromarray(f) for f in frames]
+            # 600 ms/frame (3x slower than the original 200 ms) so the
+            # episode plays at a comfortable speed instead of looking sped up.
             images[0].save(
-                gif, save_all=True, append_images=images[1:], duration=200, loop=0
+                gif, save_all=True, append_images=images[1:], duration=600, loop=0
             )
 
     env.close()
