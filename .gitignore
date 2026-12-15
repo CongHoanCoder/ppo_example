@@ -1,0 +1,5 @@
+.venv
+*.png
+*.gif
+__pycache__/
+*.pt
