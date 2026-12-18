@@ -1,9 +1,10 @@
 .venv
-*.png
-*.gif
+# *.png
+# *.gif
 __pycache__/
 # *.pt
 
 # README assets
 !assets/demo.gif
 !assets/training_curves.png
+.git
