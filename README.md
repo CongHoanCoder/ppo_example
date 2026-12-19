@@ -35,6 +35,8 @@ recent trajectory, including lane changes.*
 - [Scenario tuning: why not the default config](#scenario-tuning-why-not-the-default-config)
 - [Results](#results)
 - [Troubleshooting](#troubleshooting)
+- [MetaDrive demos](#metadrive-demos)
+
 
 ---
 
@@ -330,3 +332,39 @@ Deterministic evaluation of the included `ppo_highway.pt` over 3 seeded episodes
   run with `--workers 1`.
 - **Training feels slow:** the pure-Python highway simulation is CPU-bound at ~60 steps/s per worker;
   keep `--workers` near the number of physical cores. GPU is not needed for this small network.
+
+<!-- - [MetaDrive demos](#metadrive-demos) -->
+
+## MetaDrive demos
+
+[`ppo_metadrive.py`](ppo_metadrive.py) brings the same from-scratch PPO loop to MetaDrive: collect rollouts, compute GAE with time-limit bootstrapping, apply the clipped PPO update, and evaluate the learned policy. The scenario uses a straight, three-lane road with slower traffic. The policy acts on a lidar-based state vector and selects from 25 discrete steering/throttle combinations; the camera views are only for visualization. [Source](https://github.com/CongHoanCoder/ppo_example/blob/master/ppo_metadrive.py)
+
+Both GIFs show evaluation episode `ep2` (the third episode, since numbering starts at zero). The top-down view makes it easier to follow lane changes and traffic spacing, while the chase camera shows the same drive from behind the ego vehicle. [Source](https://raw.githubusercontent.com/CongHoanCoder/ppo_example/master/ppo_metadrive.py)
+
+### Top-down view
+
+[![Top-down view of the PPO agent driving in MetaDrive](videos/ppo_metadrive_ep2.gif)](videos/ppo_metadrive_ep2.gif)
+
+### Third-person chase camera
+
+[![Third-person chase-camera view of the PPO agent driving in MetaDrive](videos/ppo_metadrive_ep2_thirdperson.gif)](videos/ppo_metadrive_ep2_thirdperson.gif)
+
+*If the chase-camera preview doesn't load, [open the GIF directly](videos/ppo_metadrive_ep2_thirdperson.gif). It's about 39 MB.* [Source](https://api.github.com/repos/CongHoanCoder/ppo_example/git/trees/master?recursive=1)
+
+### Reproduce the demos
+
+From the repository root, install MetaDrive and its dependencies if you haven't already. [Source](https://metadrive-simulator.readthedocs.io/en/latest/install.html)
+
+```bash
+python -m pip install metadrive-simulator "gymnasium>=1.1" torch numpy matplotlib pillow
+```
+
+Use the included [`ppo_metadrive.pt`](ppo_metadrive.pt) checkpoint to run deterministic evaluation without retraining. `--view both` records both camera views, `--view topdown` records only the 2D view, and `--no-video` evaluates without writing GIFs. Recording can overwrite the existing demos in `videos/`. [Source](https://raw.githubusercontent.com/CongHoanCoder/ppo_example/master/ppo_metadrive.py)
+
+```bash
+# Record both views for three episodes, including ep2
+python ppo_metadrive.py --eval-only --episodes 3 --view both
+
+# Evaluate without overwriting the demo files
+python ppo_metadrive.py --eval-only --no-video
+```
